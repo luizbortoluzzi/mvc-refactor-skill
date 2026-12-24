@@ -1,4 +1,10 @@
-# Skill `refactor-arch`: auditoria e refatoração para MVC
+# MVC Refactor Skill
+
+[![CI](https://github.com/luizbortoluzzi/mvc-refactor-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/luizbortoluzzi/mvc-refactor-skill/actions/workflows/ci.yml)
+[![Claude Code Skill](https://img.shields.io/badge/Claude%20Code-skill-d97757.svg)](https://docs.anthropic.com/en/docs/claude-code/skills)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+Skill `refactor-arch`: auditoria e refatoração de backends para MVC.
 
 Entrega do desafio "Criação de Skills — Refatoração Arquitetural Automatizada" (MBA em Engenharia de Software com IA, Full Cycle). O enunciado está no [repositório base](https://github.com/devfullcycle/mba-ia-refactor-projects-skill).
 
@@ -14,6 +20,10 @@ A skill, feita para o Claude Code, analisa um backend, gera um relatório de ant
 - [B) Construção da Skill](#b-construção-da-skill)
 - [C) Resultados](#c-resultados)
 - [D) Como Executar](#d-como-executar)
+- [Desenvolvimento](#desenvolvimento)
+- [Licença](#licença)
+
+Veja também a [arquitetura](ARCHITECTURE.md) e o [histórico de versões](CHANGELOG.md).
 
 ---
 
@@ -349,3 +359,36 @@ curl http://127.0.0.1:5000/users/1                                        # sem 
 ```
 
 As variáveis de ambiente estão descritas no README e no `.env.example` de cada projeto.
+
+---
+
+## Desenvolvimento
+
+```bash
+make install      # dependências dos três projetos e de desenvolvimento
+make test         # sobe as três APIs em portas livres e roda os testes
+make lint         # ruff
+make sync-skill   # copia a skill de code-smells-project para os outros projetos
+```
+
+Edite a skill em `code-smells-project/` e rode `make sync-skill`: os testes falham se as cópias divergirem. Para rodar lint e testes a cada commit, use `.venv/bin/pre-commit install`.
+
+```
+├── .github/workflows/ci.yml   CI: lint e testes
+├── ARCHITECTURE.md            fluxo da skill e estrutura produzida
+├── CHANGELOG.md               histórico de versões
+├── LICENSE                    MIT
+├── Makefile                   comandos de desenvolvimento
+├── pyproject.toml             metadados e configuração de pytest e ruff
+├── code-smells-project/       projeto 1, com a skill em .claude/
+├── ecommerce-api-legacy/      projeto 2, com a skill em .claude/
+├── task-manager-api/          projeto 3, com a skill em .claude/
+├── reports/                   relatórios de auditoria
+└── tests/                     testes das três APIs
+```
+
+## Licença
+
+[MIT](LICENSE) para a skill, a documentação, os testes e as alterações feitas neste repositório.
+
+O código original dos três projetos e o enunciado vêm do [repositório base da Full Cycle](https://github.com/devfullcycle/mba-ia-refactor-projects-skill), que não declara licença, e não são cobertos por esta.
